@@ -727,7 +727,7 @@ footer {
   .hero-bg { background-position: 56% top; }
 
   .editorial { grid-template-columns: 1fr; }
-  .editorial-img { display: none; }
+  .editorial-img { min-height: 0; height: auto; aspect-ratio: 4/5; }
   .editorial-text { padding: 5rem 2.5rem; max-width: 100%; }
 
   .about-inner { grid-template-columns: 1fr; gap: 3rem; }
