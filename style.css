@@ -361,7 +361,7 @@ h2 em, h2 .italic { font-style: italic; color: inherit; }
 .saldi-sub {
   display: block;
   font-family: 'Inter', sans-serif;
-  font-size: clamp(1.7rem, 3.2vw, 3rem);
+  font-size: clamp(1.4rem, 2.5vw, 2.3rem);
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: none;
