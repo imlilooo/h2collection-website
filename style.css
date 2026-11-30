@@ -351,11 +351,11 @@ h2 em, h2 .italic { font-style: italic; color: inherit; }
   font-family: 'Inter', sans-serif;
   font-weight: 600;
   font-style: normal;
-  font-size: clamp(3rem, 8vw, 7.5rem);
-  letter-spacing: -0.01em;
+  font-size: clamp(5rem, 12.5vw, 11.5rem);
+  letter-spacing: -0.02em;
   color: var(--white);
   line-height: 0.9;
-  margin-top: 0.3rem;
+  margin-top: 0.4rem;
 }
 .saldi-percent .pct { font-size: 0.45em; font-weight: 500; margin-left: 0.05em; position: relative; top: -0.48em; }
 .saldi-sub {
@@ -366,7 +366,7 @@ h2 em, h2 .italic { font-style: italic; color: inherit; }
   letter-spacing: 0.02em;
   text-transform: none;
   color: rgba(255,255,255,0.7);
-    margin-top: 1rem;
+  margin-top: 0.3rem;
   margin-bottom: 2.5rem;
 }
 
