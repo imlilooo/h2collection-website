@@ -291,7 +291,7 @@ h2 em, h2 .italic { font-style: italic; color: inherit; }
 .hero-bg {
   position: absolute;
   inset: 0;
-  background: url('images/hero-black-friday.jpg') center/cover no-repeat;
+  background: url('images/hero-saldi-holidays.jpg') center/cover no-repeat;
 }
 
 .hero-bg::after {
@@ -325,6 +325,15 @@ h2 em, h2 .italic { font-style: italic; color: inherit; }
 .h1-line { display: block; }
 .h1-line.italic { font-style: italic; color: rgba(255,255,255,0.55); }
 
+.saldi-title {
+  display: block;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(3.6rem, 9vw, 8.5rem);
+  letter-spacing: 0.04em;
+  color: var(--white);
+  line-height: 0.95;
+}
 .saldi-title-cursive {
   display: block;
   font-family: var(--serif);
