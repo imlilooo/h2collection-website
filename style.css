@@ -1288,7 +1288,7 @@ input[type="email"][list]::-webkit-list-button { display: none !important; }
 .party-intro p { font-size: 1rem; line-height: 1.8; color: #555; }
 .party-grid { max-width: 1440px; margin: 0 auto; padding: 0 2.5rem 4rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
 .party-item { margin: 0; }
-.party-item img { display: block; width: 100%; aspect-ratio: 2/3; object-fit: cover; object-position: center top; background: var(--cream); }
+.party-item img { display: block; width: 100%; aspect-ratio: 4/5; object-fit: cover; object-position: center top; background: var(--cream); }
 .party-item figcaption { margin-top: 0.8rem; font-size: 0.85rem; letter-spacing: 0.02em; }
 .party-cta { text-align: center; padding: 1rem 2.5rem 7rem; }
 .party-cta p { margin-bottom: 1.5rem; color: #555; }
