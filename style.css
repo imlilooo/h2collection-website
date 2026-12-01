@@ -1305,3 +1305,13 @@ input[type="email"][list]::-webkit-list-button { display: none !important; }
   .party-teaser { padding: 3.5rem 1.25rem 0; }
   .party-teaser-text { flex-direction: column; align-items: flex-start; gap: 1rem; }
 }
+.party-slider { position: relative; }
+.party-slides { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.party-slides::-webkit-scrollbar { display: none; }
+.party-slides img { flex: 0 0 100%; scroll-snap-align: start; }
+.party-prev, .party-next { position: absolute; top: 40%; width: 2.2rem; height: 2.2rem; border: none; border-radius: 50%; background: rgba(255,255,255,0.85); color: #111; font-size: 1.4rem; line-height: 1; cursor: pointer; }
+.party-prev { left: 0.6rem; }
+.party-next { right: 0.6rem; }
+.party-dots { position: absolute; left: 0; right: 0; bottom: 2.6rem; display: flex; justify-content: center; gap: 6px; pointer-events: none; }
+.party-dots span { width: 7px; height: 7px; border-radius: 50%; background: rgba(255,255,255,0.55); }
+.party-dots span.on { background: #fff; }

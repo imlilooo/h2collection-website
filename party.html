@@ -67,9 +67,15 @@
       <img src="images/party/cardigan-pizzo-gonna-raso.webp" alt="Cardigan con pizzo e gonna in raso" loading="lazy" />
       <figcaption>Cardigan con pizzo e gonna in raso</figcaption>
     </figure>
-    <figure class="party-item">
-      <img src="images/party/mini-dress-paillettes-frange.webp" alt="Mini dress paillettes e frange" loading="lazy" />
-      <figcaption>Mini dress paillettes e frange</figcaption>
+    <figure class="party-item party-slider">
+      <div class="party-slides">
+        <img src="images/party/mini-dress-paillettes-frange.webp" alt="Abito midi, foto 1" loading="lazy" />
+        <img src="images/party/giacca-ecopelliccia-visone.webp" alt="Abito midi, foto 2" loading="lazy" />
+      </div>
+      <button class="party-prev" type="button" aria-label="Foto precedente">&lsaquo;</button>
+      <button class="party-next" type="button" aria-label="Foto successiva">&rsaquo;</button>
+      <div class="party-dots"><span class="on"></span><span></span></div>
+      <figcaption>Abito midi</figcaption>
     </figure>
     <figure class="party-item">
       <img src="images/party/maglia-pizzo.webp" alt="Maglia in pizzo" loading="lazy" />
@@ -78,10 +84,6 @@
     <figure class="party-item">
       <img src="images/party/gilet-ecopelliccia.webp" alt="Gilet in ecopelliccia" loading="lazy" />
       <figcaption>Gilet in ecopelliccia</figcaption>
-    </figure>
-    <figure class="party-item">
-      <img src="images/party/giacca-ecopelliccia-visone.webp" alt="Giacca in ecopelliccia effetto visone" loading="lazy" />
-      <figcaption>Giacca in ecopelliccia effetto visone</figcaption>
     </figure>
     <figure class="party-item">
       <img src="images/party/top-frange.webp" alt="Top con frange" loading="lazy" />
@@ -123,6 +125,20 @@
     </div>
   </footer>
 
+  <script>
+    // Party: schede con piu foto, scorrimento con swipe o frecce.
+    document.querySelectorAll('.party-slider').forEach(function (card) {
+      var track = card.querySelector('.party-slides');
+      var dots = card.querySelectorAll('.party-dots span');
+      function go(dir) { track.scrollBy({ left: dir * track.clientWidth, behavior: 'smooth' }); }
+      card.querySelector('.party-prev').addEventListener('click', function () { go(-1); });
+      card.querySelector('.party-next').addEventListener('click', function () { go(1); });
+      track.addEventListener('scroll', function () {
+        var i = Math.round(track.scrollLeft / track.clientWidth);
+        dots.forEach(function (d, k) { d.classList.toggle('on', k === i); });
+      });
+    });
+  </script>
   <script src="newsletter-otp.js"></script>
   <script src="script.js"></script>
   <script type="text/javascript">(function (w,d) {var loader = function () {var s = d.createElement("script"), tag = d.getElementsByTagName("script")[0]; s.src="https://cdn.iubenda.com/iubenda.js"; tag.parentNode.insertBefore(s,tag);}; if(w.addEventListener){w.addEventListener("load", loader, false);}else if(w.attachEvent){w.attachEvent("onload", loader);}else{w.onload = loader;}})(window, document);</script>
