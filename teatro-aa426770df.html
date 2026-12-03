@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>H2 Teatro — Il tuo buono H2 Collection</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="referrer" content="no-referrer" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <script type="text/javascript" src="https://embeds.iubenda.com/widgets/a4a1ac5a-cf66-4e2f-bdaa-004bfbb3e084.js"></script>
+  <style>
+    .tt-msg { display: none; border-radius: 4px; padding: 0.85rem 1rem; margin-bottom: 1rem; font-size: 0.9rem; line-height: 1.5; text-align: left; }
+    .tt-msg.error { display: block; background: rgba(255,80,80,0.12); border: 1px solid rgba(255,80,80,0.35); color: rgba(255,200,200,0.95); }
+    .tt-field { display: flex; flex-direction: column; gap: 0.3rem; margin-bottom: 1rem; }
+    .tt-field label { font-size: 0.7rem; color: rgba(255,255,255,0.45); letter-spacing: 0.05em; text-transform: uppercase; }
+    .tt-field input { background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.15); color: #fff; padding: 0.95rem 1rem; border-radius: 2px; font-size: 1rem; font-family: inherit; width: 100%; box-sizing: border-box; }
+    .tt-field input::placeholder { color: rgba(255,255,255,0.25); }
+    .tt-field input:focus { outline: none; border-color: rgba(255,255,255,0.45); }
+    .tt-optin { display: flex; align-items: flex-start; gap: 0.6rem; margin-bottom: 1.2rem; cursor: pointer; }
+    .tt-optin input { margin-top: 3px; flex-shrink: 0; accent-color: white; width: 16px; height: 16px; }
+    .tt-optin span { font-size: 0.8rem; color: rgba(255,255,255,0.5); line-height: 1.5; }
+    .tt-optin a { color: rgba(255,255,255,0.6); text-decoration: underline; }
+    .tt-btn { display: block; width: 100%; background: #fff; color: #000; border: none; padding: 1.1rem 2rem; font-family: inherit; font-size: 0.9rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; transition: background 0.2s; }
+    .tt-btn:hover { background: rgba(255,255,255,0.85); }
+    .tt-btn:disabled { opacity: .5; cursor: wait; }
+    .tt-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+    .tt-note { font-size: 0.72rem; color: rgba(255,255,255,0.3); margin-top: 1rem; line-height: 1.6; text-align: center; }
+    .tt-done { display: none; }
+    .tt-done.show { display: block; }
+    .tt-done h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(2rem, 6vw, 3rem); margin-bottom: 1rem; }
+    .tt-done p { color: rgba(255,255,255,0.55); line-height: 1.7; margin-bottom: 0.75rem; }
+    .tt-rule { border: 1px solid rgba(212,42,42,0.55); background: rgba(212,42,42,0.10); color: rgba(255,255,255,0.8) !important; font-size: 0.85rem !important; line-height: 1.6; padding: 0.85rem 1rem; margin: 1.75rem 0 2rem !important; text-align: left; }
+    .tt-rule strong { color: #fff; }
+    .tt-accent { display: block; width: 32px; height: 4px; background: #D42A2A; margin: 0 auto 1.5rem; }
+  </style>
+</head>
+<body>
+
+  <section class="nl-page">
+    <div class="nl-page-inner">
+      <div style="margin-bottom:2.5rem"><img src="images/logo.png" alt="H2 Collection" style="height:56px;width:auto" /></div>
+
+      <div id="tt-start">
+        <span class="eyebrow light">H2 Teatro</span>
+        <h1>Un regalo<br /><em>per te</em></h1>
+        <span class="tt-accent"></span>
+        <p>Grazie per aver passato la serata con noi. Lascia la tua email e ricevi subito il tuo <strong style="color:rgba(255,255,255,0.75)">codice sconto personale</strong>.</p>
+        <p class="tt-rule">Per usarlo, presenta in negozio <strong>il coupon cartaceo</strong> ricevuto a teatro insieme al codice che ti arriverà via email.</p>
+
+        <div id="tt-error" class="tt-msg" role="alert"></div>
+
+        <form id="tt-form" novalidate style="text-align:left">
+          <div class="tt-field">
+            <label for="tt-email">Indirizzo e-mail</label>
+            <input type="email" id="tt-email" name="email" placeholder="La tua email" autocomplete="email" inputmode="email" required />
+          </div>
+
+          <div class="tt-hp" aria-hidden="true">
+            <label for="tt-website">Lascia vuoto</label>
+            <input type="text" id="tt-website" name="website" tabindex="-1" autocomplete="off" />
+          </div>
+
+          <label class="tt-optin">
+            <input type="checkbox" id="tt-privacy" name="privacy" required />
+            <span>Ho letto la <a href="https://www.iubenda.com/privacy-policy/18339689" target="_blank" rel="noopener">Privacy Policy</a> e accetto che la mia email venga usata per inviarmi il codice sconto.</span>
+          </label>
+
+          <button type="submit" class="tt-btn" id="tt-submit">Ricevi il codice &rarr;</button>
+          <p class="tt-note">Un codice per indirizzo email. Non ti iscriviamo alla newsletter.</p>
+        </form>
+      </div>
+
+      <div id="tt-done" class="tt-done" aria-live="polite">
+        <span class="eyebrow light">Fatto</span>
+        <h2>Controlla<br /><em>la tua email</em></h2>
+        <span class="tt-accent"></span>
+        <p id="tt-done-text">Ti abbiamo appena inviato il tuo codice sconto personale.</p>
+        <p class="tt-rule">Ricorda: in negozio servono <strong>il coupon cartaceo</strong> e il codice ricevuto via email.</p>
+        <p style="font-size:0.85rem">Non trovi l'email? Guarda anche in Spam o Promozioni.</p>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    (function () {
+      var API = 'https://h2-discount-code-sender.vercel.app/teatro/signup';
+      var form = document.getElementById('tt-form');
+      var btn = document.getElementById('tt-submit');
+      var err = document.getElementById('tt-error');
+
+      function showError(text) { err.textContent = text; err.className = 'tt-msg error'; }
+      function clearError() { err.textContent = ''; err.className = 'tt-msg'; }
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        clearError();
+        var email = form.email.value.trim();
+        if (!/^[^@\s]+@[^@\s]+\.[A-Za-z]{2,}$/.test(email)) { showError('Inserisci un indirizzo email valido.'); return; }
+        if (!form.privacy.checked) { showError("Per ricevere il codice devi accettare la Privacy Policy."); return; }
+
+        btn.disabled = true;
+        btn.textContent = 'Invio in corso…';
+        fetch(API, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email: email, privacy: true, website: form.website.value })
+        })
+          .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { return { ok: r.ok, d: d }; }); })
+          .then(function (res) {
+            if (res.ok && res.d.status === 'ok') {
+              if (res.d.resent) {
+                document.getElementById('tt-done-text').textContent = 'Avevi già richiesto il codice: te lo abbiamo inviato di nuovo.';
+              }
+              document.getElementById('tt-start').style.display = 'none';
+              document.getElementById('tt-done').className = 'tt-done show';
+              window.scrollTo(0, 0);
+            } else {
+              showError(res.d.error || 'Qualcosa è andato storto, riprova.');
+            }
+          })
+          .catch(function () { showError('Connessione assente o instabile. Riprova tra un attimo.'); })
+          .then(function () { btn.disabled = false; btn.innerHTML = 'Ricevi il codice &rarr;'; });
+      });
+    })();
+  </script>
+</body>
+</html>

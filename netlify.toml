@@ -29,3 +29,15 @@
   from = "/maglieria.html"
   to = "/collezione.html#maglieria"
   status = 301
+
+# Landing page H2 Teatro: raggiungibile solo dal QR (indirizzo non collegato da nessuna pagina)
+[[redirects]]
+  from = "/teatro-aa426770df"
+  to = "/teatro-aa426770df.html"
+  status = 200
+
+[[headers]]
+  for = "/teatro-aa426770df*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    Referrer-Policy = "no-referrer"
