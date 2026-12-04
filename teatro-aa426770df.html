@@ -38,6 +38,14 @@
     .tt-rule { border: 1px solid rgba(212,42,42,0.55); background: rgba(212,42,42,0.10); color: rgba(255,255,255,0.8) !important; font-size: 0.85rem !important; line-height: 1.6; padding: 0.85rem 1rem; margin: 1.75rem 0 2rem !important; text-align: left; }
     .tt-rule strong { color: #fff; }
     .tt-accent { display: block; width: 32px; height: 4px; background: #D42A2A; margin: 0 auto 1.5rem; }
+    .tt-terms { margin-top: 3rem; padding-top: 1.75rem; border-top: 1px solid rgba(255,255,255,0.12); text-align: left; }
+    .tt-terms h3 { font-family: var(--serif); font-weight: 400; font-size: 1.15rem; color: rgba(255,255,255,0.85); margin: 0 0 0.9rem; letter-spacing: 0.02em; }
+    .tt-terms ol, .tt-terms ul { margin: 0 0 1.5rem; padding-left: 1.2rem; }
+    .tt-terms ol { list-style: decimal; }
+    .tt-terms ul { list-style: disc; }
+    .tt-terms a { text-decoration: underline; }
+    .tt-terms li { font-size: 0.8rem; color: rgba(255,255,255,0.55); line-height: 1.65; margin-bottom: 0.45rem; }
+    .tt-terms strong { color: rgba(255,255,255,0.8); font-weight: 500; }
   </style>
 </head>
 <body>
@@ -50,8 +58,8 @@
         <span class="eyebrow light">H2 Teatro</span>
         <h1>Un regalo<br /><em>per te</em></h1>
         <span class="tt-accent"></span>
-        <p>Grazie per aver passato la serata con noi. Lascia la tua email e ricevi subito il tuo <strong style="color:rgba(255,255,255,0.75)">codice sconto personale</strong>.</p>
-        <p class="tt-rule">Per usarlo, presenta in negozio <strong>il coupon cartaceo</strong> ricevuto a teatro insieme al codice che ti arriverà via email.</p>
+        <p>Grazie per aver passato la serata con noi. Lascia la tua email e ricevi il tuo <strong style="color:rgba(255,255,255,0.75)">codice personale: 10€ in regalo</strong>.</p>
+        <p class="tt-rule">In negozio mostra il codice insieme al <strong>coupon cartaceo</strong>: senza coupon il codice non è valido.</p>
 
         <div id="tt-error" class="tt-msg" role="alert"></div>
 
@@ -81,8 +89,16 @@
         <h2>Controlla<br /><em>la tua email</em></h2>
         <span class="tt-accent"></span>
         <p id="tt-done-text">Ti abbiamo appena inviato il tuo codice sconto personale.</p>
-        <p class="tt-rule">Ricorda: in negozio servono <strong>il coupon cartaceo</strong> e il codice ricevuto via email.</p>
+        <p class="tt-rule">Ricordati di portare in negozio anche <strong>il coupon cartaceo</strong>.</p>
         <p style="font-size:0.85rem">Non trovi l'email? Guarda anche in Spam o Promozioni.</p>
+      </div>
+      <div class="tt-terms">
+        <h3>Termini e condizioni</h3>
+        <ul>
+          <li><strong>10€ in regalo</strong> su una spesa minima di 50€ (sul totale già scontato), nei punti vendita H2 Collection. Nessuna scadenza.</li>
+          <li>Un codice per email e un coupon per scontrino, ritirato alla cassa.</li>
+          <li>La tua email serve solo per inviarti il codice. <a href="https://www.iubenda.com/privacy-policy/18339689" target="_blank" rel="noopener" style="color:rgba(255,255,255,0.65)">Privacy Policy</a></li>
+        </ul>
       </div>
     </div>
   </section>
