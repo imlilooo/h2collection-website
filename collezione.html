@@ -120,6 +120,42 @@
       grid.appendChild(a);
     });
 
+    // Foto del servizio: solo immagine, nessun nome né link.
+    // Più foto dello stesso look = una scheda che si sfoglia.
+    var sizes = '(max-width: 400px) 100vw, (max-width: 700px) 50vw, (max-width: 1100px) 33vw, 25vw';
+    function picture(n) {
+      var b = 'images/carousel/carousel-' + n;
+      return '<picture>' +
+        '<source type="image/webp" srcset="' + b + '-mobile.webp 600w, ' + b + '-desktop.webp 1000w" sizes="' + sizes + '" />' +
+        '<img src="' + b + '-desktop.jpg" srcset="' + b + '-mobile.jpg 600w, ' + b + '-desktop.jpg 1000w" sizes="' + sizes + '" width="1000" height="1500" alt="H2 Collection" loading="lazy" decoding="async" />' +
+        '</picture>';
+    }
+    (window.FOTO_COLLEZIONE || []).forEach(function (f) {
+      var d = document.createElement('div');
+      d.className = 'product photo-only';
+      d.dataset.cat = f.categorie;
+      if (f.n.length === 1) {
+        d.innerHTML = '<div class="product-img">' + picture(f.n[0]) + '</div>';
+      } else {
+        d.className += ' photo-gallery';
+        d.innerHTML = '<div class="product-img"><div class="pg-track">' +
+          f.n.map(function (n) { return '<div class="pg-slide">' + picture(n) + '</div>'; }).join('') +
+          '</div><button type="button" class="pg-arrow pg-prev" aria-label="Foto precedente">&larr;</button>' +
+          '<button type="button" class="pg-arrow pg-next" aria-label="Foto successiva">&rarr;</button>' +
+          '<div class="pg-dots" aria-hidden="true">' + f.n.map(function (_, i) { return '<span' + (i ? '' : ' class="on"') + '></span>'; }).join('') + '</div></div>';
+        var track = d.querySelector('.pg-track');
+        var dots = d.querySelectorAll('.pg-dots span');
+        var go = function (dir) { track.scrollBy({ left: dir * track.clientWidth, behavior: 'smooth' }); };
+        d.querySelector('.pg-prev').addEventListener('click', function () { go(-1); });
+        d.querySelector('.pg-next').addEventListener('click', function () { go(1); });
+        track.addEventListener('scroll', function () {
+          var i = Math.round(track.scrollLeft / track.clientWidth);
+          dots.forEach(function (s, j) { s.className = j === i ? 'on' : ''; });
+        }, { passive: true });
+      }
+      grid.appendChild(d);
+    });
+
     var btns  = document.querySelectorAll('.filter-btn');
     var cards = document.querySelectorAll('.coll-grid .product');
     var empty = document.getElementById('coll-empty');
