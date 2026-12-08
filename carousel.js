@@ -27,12 +27,19 @@
     return slides.length;
   }
 
+  // Con molti capi i pallini diventano una barra di avanzamento + contatore
+  var MAX_DOTS = 12, count = 0;
+  var controls = root.querySelector('.bs-controls');
+  var bar = root.querySelector('.bs-progress-bar');
+
   function buildDots() {
     var n = positions();
-    if (n === dots.length) return;
+    if (n === count) return;
+    count = n;
     dotsEl.innerHTML = '';
     dots = [];
-    for (var i = 0; i < n; i++) {
+    controls.setAttribute('data-mode', n > MAX_DOTS ? 'bar' : 'dots');
+    for (var i = 0; n <= MAX_DOTS && i < n; i++) {
       var b = document.createElement('button');
       b.type = 'button';
       b.className = 'bs-dot';
@@ -42,13 +49,13 @@
       dots.push(b);
     }
     var hide = n <= 1;
-    root.querySelector('.bs-controls').hidden = hide;
+    controls.hidden = hide;
     root.querySelector('.bs-arrows').style.visibility = hide ? 'hidden' : '';
     update();
   }
 
   function update() {
-    var n = dots.length, left = track.scrollLeft, best = 0, d = Infinity;
+    var n = count, left = track.scrollLeft, best = 0, d = Infinity;
     if (left >= maxScroll() - 2) best = n - 1;
     else for (var i = 0; i < n; i++) {
       var di = Math.abs(offsetOf(i) - left);
@@ -56,10 +63,11 @@
     }
     current = best;
     dots.forEach(function (b, i) { b.setAttribute('aria-current', i === current ? 'true' : 'false'); });
+    bar.style.width = (n > 1 ? (current + 1) / n * 100 : 100) + '%';
   }
 
   function goTo(i, fromUser) {
-    var n = dots.length;
+    var n = count;
     if (!n) return;
     i = (i + n) % n;   // dopo l'ultimo torna al primo
     track.scrollTo({ left: Math.min(offsetOf(i), maxScroll()), behavior: reduce.matches ? 'auto' : 'smooth' });
