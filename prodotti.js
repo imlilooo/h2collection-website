@@ -16,7 +16,7 @@ var PRODOTTI = [
   { id: "pantaloni-balloon", nome: "Pantaloni balloon", categorie: "pantaloni", foto: ["Pantaloni_balloon.webp"] },
   { id: "pantapalazzo", nome: "Pantapalazzo", categorie: "pantaloni", foto: ["Pantapalazzo.webp", "../carousel/carousel-22-desktop.webp"] },
   { id: "muse", nome: "Muse", descrizione: "Blazer monopetto con tre tasche a patta", categorie: "capispalla", foto: ["Muse.webp", "Muse_modella_1.webp"] },
-  { id: "pantalone-con-gamba-ampia", nome: "Pantalone con gamba ampia", descrizione: "Vita alta e gamba ampia", categorie: "pantaloni", foto: ["Pantalone_gamba_ampia.webp", "Muse_tailleur_modella.webp"] },
+  { id: "pantalone-con-gamba-ampia", nome: "Pantalone con gamba ampia", categorie: "pantaloni", foto: ["Pantalone_gamba_ampia.webp", "Muse_tailleur_modella.webp"] },
   { id: "giacca-in-pelle", nome: "Giacca in pelle", categorie: "capispalla", foto: ["Giacca_in_pelle.webp", "../carousel/carousel-34-desktop.webp"] },
   { id: "giacca-in-pelle-con-collo-alto", nome: "Giacca in pelle con collo alto", categorie: "capispalla", foto: ["Giacca_in_pelle_con_collo_alto.webp"] },
   { id: "tailleur", nome: "Tailleur", categorie: "tailleurs", foto: ["Tailleur.webp", "../carousel/carousel-36-desktop.webp"] },
