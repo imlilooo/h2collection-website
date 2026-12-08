@@ -78,6 +78,84 @@
     </div>
   </div>
 
+  <!-- BESTSELLERS CAROUSEL -->
+  <section class="bestsellers" aria-roledescription="carousel" aria-labelledby="bs-title">
+    <div class="collection-header">
+      <div class="collection-title">
+        <span class="eyebrow dark">I più amati</span>
+        <h2 id="bs-title">Sfoglia i nostri <em>bestsellers</em></h2>
+      </div>
+      <div class="bs-arrows">
+        <button type="button" class="bs-arrow bs-prev" aria-label="Capo precedente">&larr;</button>
+        <button type="button" class="bs-arrow bs-next" aria-label="Capo successivo">&rarr;</button>
+      </div>
+    </div>
+    <div class="bs-viewport">
+      <ul class="bs-track" tabindex="0" aria-label="Bestsellers: usa le frecce per scorrere">
+        <li class="bs-slide" role="group" aria-roledescription="slide" aria-label="1 di 8">
+          <a href="prodotto.html?id=grace" class="product">
+            <div class="product-img"><img src="images/products/Grace_modella_1.webp" alt="Grace indossato dalla modella" loading="lazy" decoding="async" /></div>
+            <p class="product-name">Grace</p>
+            <p class="product-desc">Collo alla coreana, vita segnata e peplo</p>
+          </a>
+        </li>
+        <li class="bs-slide" role="group" aria-roledescription="slide" aria-label="2 di 8">
+          <a href="prodotto.html?id=muse" class="product">
+            <div class="product-img"><img src="images/products/Muse_modella_1.webp" alt="Muse indossato dalla modella" loading="lazy" decoding="async" /></div>
+            <p class="product-name">Muse</p>
+            <p class="product-desc">Blazer monopetto con tre tasche a patta</p>
+          </a>
+        </li>
+        <li class="bs-slide" role="group" aria-roledescription="slide" aria-label="3 di 8">
+          <a href="prodotto.html?id=lea" class="product">
+            <div class="product-img"><img src="images/products/Lea_modella_1.webp" alt="Lea indossato dalla modella" loading="lazy" decoding="async" /></div>
+            <p class="product-name">Lea</p>
+            <p class="product-desc">A portafoglio, vita a coste e abbottonatura laterale</p>
+          </a>
+        </li>
+        <li class="bs-slide" role="group" aria-roledescription="slide" aria-label="4 di 8">
+          <a href="prodotto.html?id=iris" class="product">
+            <div class="product-img"><img src="images/products/Iris_modella_1.webp" alt="Iris indossato dalla modella" loading="lazy" decoding="async" /></div>
+            <p class="product-name">Iris</p>
+            <p class="product-desc">Scollo a barchetta e manica ad aletta</p>
+          </a>
+        </li>
+        <li class="bs-slide" role="group" aria-roledescription="slide" aria-label="5 di 8">
+          <a href="prodotto.html?id=cherie" class="product">
+            <div class="product-img"><img src="images/products/Cardigan_con_tasche.webp" alt="Cherie indossato dalla modella" loading="lazy" decoding="async" /></div>
+            <p class="product-name">Cherie</p>
+            <p class="product-desc">Scollo a V e taschini bordati a catena</p>
+          </a>
+        </li>
+        <li class="bs-slide" role="group" aria-roledescription="slide" aria-label="6 di 8">
+          <a href="prodotto.html?id=mia" class="product">
+            <div class="product-img"><img src="images/products/Mia_modella_1.webp" alt="Mia indossato dalla modella" loading="lazy" decoding="async" /></div>
+            <p class="product-name">Mia</p>
+            <p class="product-desc">Scollo quadro con bottoni gioiello</p>
+          </a>
+        </li>
+        <li class="bs-slide" role="group" aria-roledescription="slide" aria-label="7 di 8">
+          <a href="prodotto.html?id=olivia" class="product">
+            <div class="product-img"><img src="images/products/Olivia_modella_1.webp" alt="Olivia indossato dalla modella" loading="lazy" decoding="async" /></div>
+            <p class="product-name">Olivia</p>
+            <p class="product-desc">Scollo a V con piccolo ricamo di olive</p>
+          </a>
+        </li>
+        <li class="bs-slide" role="group" aria-roledescription="slide" aria-label="8 di 8">
+          <a href="prodotto.html?id=gigi" class="product">
+            <div class="product-img"><img src="images/products/Gigi_modella_1.webp" alt="Gigi indossato dalla modella" loading="lazy" decoding="async" /></div>
+            <p class="product-name">Gigi</p>
+            <p class="product-desc">Girocollo con bottone gioiello a cagnolino</p>
+          </a>
+        </li>
+      </ul>
+    </div>
+    <div class="bs-controls">
+      <div class="bs-dots" role="group" aria-label="Scegli la posizione"></div>
+      <button type="button" class="bs-toggle" aria-label="Metti in pausa lo scorrimento automatico" aria-pressed="false"><span aria-hidden="true">&#10073;&#10073;</span></button>
+    </div>
+  </section>
+
   <!-- PARTY COLLECTION -->
   <section class="party-teaser">
     <a href="party.html" class="party-teaser-img"><img src="images/party/party-banner.webp" srcset="images/party/party-banner-1280.webp 1280w, images/party/party-banner.webp 2560w" sizes="100vw" width="2560" height="1438" alt="Saldi Holidays: Party Collection" loading="lazy" /></a>
@@ -242,6 +320,7 @@
 
   <script src="newsletter-otp.js"></script>
   <script src="script.js"></script>
+  <script src="carousel.js" defer></script>
   <script type="text/javascript">(function (w,d) {var loader = function () {var s = d.createElement("script"), tag = d.getElementsByTagName("script")[0]; s.src="https://cdn.iubenda.com/iubenda.js"; tag.parentNode.insertBefore(s,tag);}; if(w.addEventListener){w.addEventListener("load", loader, false);}else if(w.attachEvent){w.attachEvent("onload", loader);}else{w.onload = loader;}})(window, document);</script>
 </body>
 </html>
