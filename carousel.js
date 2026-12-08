@@ -1,130 +1,118 @@
-/* Carousel "Sfoglia i nostri bestsellers" (home).
-   Scorrimento nativo (swipe su mobile), frecce, pallini, autoplay con pausa. */
+/* Striscia "Sfoglia i nostri bestsellers" (home).
+   Scorre da sola, lenta, come un nastro senza fine; si può anche trascinare
+   col dito, col mouse o col trackpad per andare veloci. Quando la si lascia,
+   dopo 2 secondi riparte da sola. */
 (function () {
   var root = document.querySelector('.bestsellers');
   if (!root) return;
 
+  var ribbon = root.querySelector('.bs-ribbon');
   var track  = root.querySelector('.bs-track');
-  var slides = Array.prototype.slice.call(track.querySelectorAll('.bs-slide'));
-  var dotsEl = root.querySelector('.bs-dots');
-  var prev   = root.querySelector('.bs-prev');
-  var next   = root.querySelector('.bs-next');
   var toggle = root.querySelector('.bs-toggle');
-  var INTERVAL = 5000;
+  var SPEED  = 40;      // pixel al secondo
+  var RESUME = 2000;    // ms dopo l'ultimo tocco/trascinamento
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-  var dots = [], current = 0, timer = null;
-  var hovered = false, focused = false, touchedUntil = 0, visible = true;
-  var userPaused = reduce.matches;   // con "riduci movimento" niente autoplay
-
-  function maxScroll() { return track.scrollWidth - track.clientWidth; }
-  function offsetOf(i) { return slides[i].offsetLeft - slides[0].offsetLeft; }
-
-  // Numero di posizioni raggiungibili (l'ultima mostra gli ultimi capi interi)
-  function positions() {
-    var max = maxScroll();
-    for (var i = 0; i < slides.length; i++) if (offsetOf(i) >= max - 2) return i + 1;
-    return slides.length;
-  }
-
-  // Con molti capi i pallini diventano una barra di avanzamento + contatore
-  var MAX_DOTS = 12, count = 0;
-  var controls = root.querySelector('.bs-controls');
-  var bar = root.querySelector('.bs-progress-bar');
-
-  function buildDots() {
-    var n = positions();
-    if (n === count) return;
-    count = n;
-    dotsEl.innerHTML = '';
-    dots = [];
-    controls.setAttribute('data-mode', n > MAX_DOTS ? 'bar' : 'dots');
-    for (var i = 0; n <= MAX_DOTS && i < n; i++) {
-      var b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'bs-dot';
-      b.setAttribute('aria-label', 'Vai al capo ' + (i + 1) + ' di ' + slides.length);
-      b.addEventListener('click', goTo.bind(null, i, true));
-      dotsEl.appendChild(b);
-      dots.push(b);
-    }
-    var hide = n <= 1;
-    controls.hidden = hide;
-    root.querySelector('.bs-arrows').style.visibility = hide ? 'hidden' : '';
-    update();
-  }
-
-  function update() {
-    var n = count, left = track.scrollLeft, best = 0, d = Infinity;
-    if (left >= maxScroll() - 2) best = n - 1;
-    else for (var i = 0; i < n; i++) {
-      var di = Math.abs(offsetOf(i) - left);
-      if (di < d) { d = di; best = i; }
-    }
-    current = best;
-    dots.forEach(function (b, i) { b.setAttribute('aria-current', i === current ? 'true' : 'false'); });
-    bar.style.width = (n > 1 ? (current + 1) / n * 100 : 100) + '%';
-  }
-
-  function goTo(i, fromUser) {
-    var n = count;
-    if (!n) return;
-    i = (i + n) % n;   // dopo l'ultimo torna al primo
-    track.scrollTo({ left: Math.min(offsetOf(i), maxScroll()), behavior: reduce.matches ? 'auto' : 'smooth' });
-    current = i;
-    if (fromUser) restart();
-  }
-
-  function paused() {
-    return userPaused || hovered || focused || !visible || document.hidden || Date.now() < touchedUntil;
-  }
-  function tick() { if (!paused()) goTo(current + 1); }
-  function restart() {
-    clearInterval(timer);
-    timer = userPaused ? null : setInterval(tick, INTERVAL);
-  }
-
-  function setUserPaused(p) {
-    userPaused = p;
-    toggle.setAttribute('aria-pressed', p ? 'true' : 'false');
-    toggle.setAttribute('aria-label', p ? 'Avvia lo scorrimento automatico' : 'Metti in pausa lo scorrimento automatico');
-    toggle.firstElementChild.innerHTML = p ? '&#9654;' : '&#10073;&#10073;';
-    restart();
-  }
-
-  prev.addEventListener('click', function () { goTo(current - 1, true); });
-  next.addEventListener('click', function () { goTo(current + 1, true); });
-  toggle.addEventListener('click', function () { setUserPaused(!userPaused); });
-
-  track.addEventListener('keydown', function (e) {
-    if (e.key === 'ArrowRight') { e.preventDefault(); goTo(current + 1, true); }
-    if (e.key === 'ArrowLeft')  { e.preventDefault(); goTo(current - 1, true); }
+  // Seconda copia delle foto per il giro senza interruzioni,
+  // nascosta ai lettori di schermo e al tasto Tab
+  Array.prototype.slice.call(track.children).forEach(function (li) {
+    var copy = li.cloneNode(true);
+    copy.setAttribute('aria-hidden', 'true');
+    copy.classList.add('bs-clone');
+    copy.querySelectorAll('a').forEach(function (a) { a.tabIndex = -1; });
+    track.appendChild(copy);
   });
+  var clones = track.querySelectorAll('.bs-clone');
 
-  var raf = 0;
-  track.addEventListener('scroll', function () {
-    cancelAnimationFrame(raf);
-    raf = requestAnimationFrame(update);
+  var pos = 0, last = 0, raf = 0;
+  var hovered = false, focused = false, holding = false, userPaused = false;
+  var idleUntil = 0, resumeTimer;
+
+  function half() { return track.scrollWidth / 2; }
+
+  // Riporta la posizione dentro il primo giro: copia e originale sono identici
+  function wrap() {
+    var h = half(), x = ribbon.scrollLeft;
+    if (x >= h) ribbon.scrollLeft = x - h;
+    else if (x <= 0 && !reduce.matches) ribbon.scrollLeft = x + h;
+  }
+
+  function moving() {
+    return !reduce.matches && !userPaused && !hovered && !focused && !holding &&
+           !document.hidden && Date.now() >= idleUntil;
+  }
+
+  function frame(t) {
+    var dt = last ? Math.min(t - last, 50) : 0;   // niente salti dopo una pausa
+    last = t;
+    if (moving()) {
+      if (Math.abs(ribbon.scrollLeft - pos) > 2) pos = ribbon.scrollLeft;  // l'utente l'ha spostata
+      pos += SPEED * dt / 1000;
+      if (pos >= half()) pos -= half();
+      ribbon.scrollLeft = pos;
+    } else {
+      pos = ribbon.scrollLeft;
+    }
+    raf = requestAnimationFrame(frame);
+  }
+
+  function pauseFor(ms) {
+    idleUntil = Date.now() + ms;
+  }
+
+  ribbon.addEventListener('scroll', function () {
+    if (!moving()) wrap();
   }, { passive: true });
 
-  root.addEventListener('mouseenter', function () { hovered = true; });
-  root.addEventListener('mouseleave', function () { hovered = false; });
+  // Mouse sopra e focus da tastiera fermano il nastro
+  ribbon.addEventListener('mouseenter', function () { hovered = true; });
+  ribbon.addEventListener('mouseleave', function () { hovered = false; pauseFor(RESUME); });
   root.addEventListener('focusin',  function () { focused = true; });
   root.addEventListener('focusout', function (e) { if (!root.contains(e.relatedTarget)) focused = false; });
-  // Al tocco: pausa, poi riparte dopo qualche secondo senza interazioni
-  track.addEventListener('touchstart', function () { touchedUntil = Infinity; }, { passive: true });
-  track.addEventListener('touchend',   function () { touchedUntil = Date.now() + 8000; restart(); }, { passive: true });
 
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver(function (entries) { visible = entries[0].isIntersecting; }, { threshold: 0.3 }).observe(root);
+  // Dito: lo scorrimento nativo fa tutto, il nastro si ferma finché si tocca
+  ribbon.addEventListener('touchstart', function () { holding = true; }, { passive: true });
+  ribbon.addEventListener('touchend', function () { holding = false; pauseFor(RESUME); }, { passive: true });
+  ribbon.addEventListener('touchcancel', function () { holding = false; pauseFor(RESUME); }, { passive: true });
+  // Trackpad / rotellina orizzontale
+  ribbon.addEventListener('wheel', function () { pauseFor(RESUME); }, { passive: true });
+
+  // Trascinamento col mouse
+  var dragX = 0, dragStart = 0, dragged = false;
+  ribbon.addEventListener('pointerdown', function (e) {
+    if (e.pointerType !== 'mouse' || e.button !== 0) return;
+    holding = true; dragged = false;
+    dragX = e.clientX; dragStart = ribbon.scrollLeft;
+  });
+  window.addEventListener('pointermove', function (e) {
+    if (!holding || e.pointerType !== 'mouse') return;
+    var dx = e.clientX - dragX;
+    if (!dragged && Math.abs(dx) > 5) { dragged = true; ribbon.classList.add('is-dragging'); }
+    if (dragged) { ribbon.scrollLeft = dragStart - dx; e.preventDefault(); }
+  });
+  window.addEventListener('pointerup', function (e) {
+    if (!holding || e.pointerType !== 'mouse') return;
+    holding = false; pauseFor(RESUME);
+    // Dopo un trascinamento il click non deve aprire la foto
+    setTimeout(function () { ribbon.classList.remove('is-dragging'); }, 0);
+  });
+  ribbon.addEventListener('click', function (e) { if (dragged) { e.preventDefault(); dragged = false; } }, true);
+  ribbon.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+  // Tasto pausa
+  toggle.addEventListener('click', function () {
+    userPaused = !userPaused;
+    toggle.setAttribute('aria-pressed', userPaused ? 'true' : 'false');
+    toggle.setAttribute('aria-label', userPaused ? 'Riprendi lo scorrimento' : 'Metti in pausa lo scorrimento');
+    toggle.firstElementChild.innerHTML = userPaused ? '&#9654;' : '&#10073;&#10073;';
+  });
+
+  // Con "riduci movimento": niente scorrimento automatico né copie, si sfoglia a mano
+  function applyReduce() {
+    Array.prototype.forEach.call(clones, function (li) { li.hidden = reduce.matches; });
   }
+  applyReduce();
+  if (reduce.addEventListener) reduce.addEventListener('change', applyReduce);
 
-  var onReduceChange = function () { setUserPaused(reduce.matches); };
-  if (reduce.addEventListener) reduce.addEventListener('change', onReduceChange);
-
-  var rt;
-  window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(buildDots, 150); });
-
-  buildDots();
-  setUserPaused(userPaused);
+  raf = requestAnimationFrame(frame);
 })();
