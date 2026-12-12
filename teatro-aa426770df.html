@@ -30,6 +30,12 @@
     .tt-btn:hover { background: rgba(255,255,255,0.85); }
     .tt-btn:disabled { opacity: .5; cursor: wait; }
     .tt-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+    .tt-suggest { display: none; margin: -0.4rem 0 1rem; padding: 0.8rem 0.9rem; border: 1px solid rgba(243,217,194,0.45); background: rgba(243,217,194,0.08); border-radius: 2px; font-size: 0.9rem; line-height: 1.5; color: #fff; }
+    .tt-suggest.show { display: block; }
+    .tt-suggest strong { color: #f3d9c2; word-break: break-all; }
+    .tt-suggest-btns { display: flex; gap: 0.5rem; margin-top: 0.6rem; flex-wrap: wrap; }
+    .tt-suggest-btns button { font-family: inherit; font-size: 0.85rem; padding: 0.55rem 0.9rem; border-radius: 2px; cursor: pointer; border: 1px solid rgba(255,255,255,0.35); background: transparent; color: #fff; }
+    .tt-suggest-btns button.yes { background: #fff; color: #1a1a1a; border-color: #fff; font-weight: 600; }
     .tt-note { font-size: 0.72rem; color: rgba(255,255,255,0.3); margin-top: 1rem; line-height: 1.6; text-align: center; }
     .tt-done { display: none; }
     .tt-done.show { display: block; }
@@ -67,6 +73,13 @@
           <div class="tt-field">
             <label for="tt-email">Indirizzo e-mail</label>
             <input type="email" id="tt-email" name="email" placeholder="La tua email" autocomplete="email" inputmode="email" required />
+          </div>
+          <div id="tt-suggest" class="tt-suggest" aria-live="polite">
+            Intendevi <strong id="tt-suggest-email"></strong>?
+            <div class="tt-suggest-btns">
+              <button type="button" class="yes" id="tt-suggest-yes">Sì, correggi</button>
+              <button type="button" id="tt-suggest-no">No, è giusta</button>
+            </div>
           </div>
 
           <div class="tt-hp" aria-hidden="true">
@@ -113,11 +126,67 @@
       function showError(text) { err.textContent = text; err.className = 'tt-msg error'; }
       function clearError() { err.textContent = ''; err.className = 'tt-msg'; }
 
+      // Suggest a fix for common typos in the email domain (gmial.com, gmail.it, hotmial.com...).
+      var DOMAINS = ['gmail.com', 'hotmail.it', 'hotmail.com', 'libero.it', 'yahoo.it', 'yahoo.com', 'outlook.it',
+        'outlook.com', 'icloud.com', 'live.it', 'live.com', 'alice.it', 'virgilio.it', 'tiscali.it', 'me.com',
+        'msn.com', 'email.it', 'tim.it', 'tin.it', 'fastwebnet.it', 'inwind.it', 'mail.com', 'aol.com', 'gmx.it',
+        'gmx.com', 'ymail.com', 'mac.com', 'katamail.com', 'teletu.it', 'hotmail.fr', 'protonmail.com', 'proton.me'];
+      function distance(a, b) {
+        var prev = [], i, j;
+        for (j = 0; j <= b.length; j++) prev[j] = j;
+        for (i = 1; i <= a.length; i++) {
+          var cur = [i];
+          for (j = 1; j <= b.length; j++) {
+            cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+          }
+          prev = cur;
+        }
+        return prev[b.length];
+      }
+      function suggestFor(email) {
+        var at = email.lastIndexOf('@');
+        if (at < 1) return null;
+        var domain = email.slice(at + 1).toLowerCase();
+        if (domain.length < 4 || DOMAINS.indexOf(domain) !== -1) return null;
+        // Right provider, wrong ending (gmail.it, libero.com, icloud.it...).
+        var ONLY = { gmail: 'gmail.com', libero: 'libero.it', icloud: 'icloud.com', virgilio: 'virgilio.it',
+          alice: 'alice.it', tiscali: 'tiscali.it', fastwebnet: 'fastwebnet.it' };
+        var name = domain.split('.')[0];
+        if (ONLY[name]) return email.slice(0, at + 1) + ONLY[name];
+        var best = null, bestD = 3;
+        for (var k = 0; k < DOMAINS.length; k++) {
+          var d = distance(domain, DOMAINS[k]);
+          if (d < bestD) { bestD = d; best = DOMAINS[k]; }
+        }
+        return best ? email.slice(0, at + 1) + best : null;
+      }
+
+      var box = document.getElementById('tt-suggest');
+      var boxEmail = document.getElementById('tt-suggest-email');
+      var input = document.getElementById('tt-email');
+      var accepted = {};  // emails the person confirmed are right
+      function hideSuggest() { box.className = 'tt-suggest'; }
+      function checkTypo() {
+        var email = input.value.trim();
+        var s = accepted[email.toLowerCase()] ? null : suggestFor(email);
+        if (s) { boxEmail.textContent = s; box.className = 'tt-suggest show'; } else { hideSuggest(); }
+        return s;
+      }
+      input.addEventListener('blur', checkTypo);
+      input.addEventListener('input', hideSuggest);
+      document.getElementById('tt-suggest-yes').addEventListener('click', function () {
+        input.value = boxEmail.textContent; hideSuggest(); clearError();
+      });
+      document.getElementById('tt-suggest-no').addEventListener('click', function () {
+        accepted[input.value.trim().toLowerCase()] = true; hideSuggest(); clearError();
+      });
+
       form.addEventListener('submit', function (e) {
         e.preventDefault();
         clearError();
         var email = form.email.value.trim();
         if (!/^[^@\s]+@[^@\s]+\.[A-Za-z]{2,}$/.test(email)) { showError('Inserisci un indirizzo email valido.'); return; }
+        if (checkTypo()) { showError("Controlla l'indirizzo email prima di continuare."); return; }
         if (!form.privacy.checked) { showError("Per ricevere il codice devi accettare la Privacy Policy."); return; }
 
         btn.disabled = true;
