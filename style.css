@@ -915,6 +915,12 @@ footer {
   line-height: 1.6;
 }
 
+.store-card p.xmas-hours {
+  color: #8b1e2d;
+  margin-top: 0.2rem;
+}
+.store-card p.xmas-hours[hidden] { display: none; }
+
 a.store-addr {
   font-size: 0.8rem;
   color: var(--grey);
