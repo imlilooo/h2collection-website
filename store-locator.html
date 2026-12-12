@@ -87,6 +87,7 @@
         <h3>Caltanissetta</h3>
         <a href="https://www.google.com/maps/search/?api=1&query=Via%20Palmiro%20Togliatti%2020%2C%20Caltanissetta" target="_blank" rel="noopener" class="store-addr">Via Palmiro Togliatti 20 — 93100 Caltanissetta (CL)</a>
         <p>Tel: 0934 1907988 &nbsp;|&nbsp; Lun–Sab 9:30–13:00 / 16:30–20:30</p>
+        <p class="xmas-hours" hidden><strong>Natale:</strong> aperto anche la domenica 10:00–13:00 / 16:30–20:30</p>
         <span class="store-tag">Aperto</span>
       </div>
 
@@ -143,6 +144,7 @@
         <h3>Modica — Polo Commerciale</h3>
         <a href="https://www.google.com/maps/search/?api=1&query=Variante%20SS115%2C%202%2F6%2C%2097015%20Modica%20RG" target="_blank" rel="noopener" class="store-addr">Variante SS115, 2/6 — 97015 Modica (RG)</a>
         <p>Lun 16:30–20:30 &nbsp;|&nbsp; Mar–Sab 9:30–13:00 / 16:30–20:30</p>
+        <p class="xmas-hours" hidden><strong>Natale:</strong> aperto anche la domenica 10:00–13:00 / 16:30–20:30</p>
         <span class="store-tag">Aperto</span>
       </div>
 
@@ -150,6 +152,7 @@
         <h3>Modica — Corso Umberto</h3>
         <a href="https://www.google.com/maps/search/?api=1&query=Corso%20Umberto%20I%20129%2C%20Modica%20RG" target="_blank" rel="noopener" class="store-addr">Corso Umberto I 129 — Modica (RG)</a>
         <p>Lun 16:30–20:30 &nbsp;|&nbsp; Mar–Sab 9:30–13:00 / 16:30–20:30</p>
+        <p class="xmas-hours" hidden><strong>Natale:</strong> aperto anche la domenica 10:00–13:00 / 16:30–20:30</p>
         <span class="store-tag">Aperto</span>
       </div>
 
@@ -178,6 +181,7 @@
         <h3>Pozzallo</h3>
         <a href="https://www.google.com/maps/search/?api=1&query=Corso%20Vittorio%20Veneto%2086%2C%20Pozzallo%20RG" target="_blank" rel="noopener" class="store-addr">Corso Vittorio Veneto 86 — 97016 Pozzallo (RG)</a>
         <p>Lun 16:30–20:30 &nbsp;|&nbsp; Mar–Sab 9:30–13:00 / 16:30–20:30</p>
+        <p class="xmas-hours" hidden><strong>Natale:</strong> aperto anche la domenica 10:00–13:00 / 16:30–20:30</p>
         <span class="store-tag">Aperto</span>
       </div>
 
@@ -185,6 +189,7 @@
         <h3>Ragusa</h3>
         <a href="https://www.google.com/maps/search/?api=1&query=Via%20Archimede%20141%2C%20Ragusa" target="_blank" rel="noopener" class="store-addr">Via Archimede 141 — 97100 Ragusa (RG)</a>
         <p>Lun 16:30–20:30 &nbsp;|&nbsp; Mar–Sab 9:30–13:00 / 16:30–20:30</p>
+        <p class="xmas-hours" hidden><strong>Natale:</strong> aperto anche la domenica 10:00–13:00 / 16:30–20:30</p>
         <span class="store-tag">Aperto</span>
       </div>
 
@@ -206,6 +211,7 @@
         <h3>Rosolini</h3>
         <a href="https://www.google.com/maps/search/?api=1&query=Piazza%20Europa%202%2C%20Rosolini%20SR" target="_blank" rel="noopener" class="store-addr">Piazza Europa 2 — 96019 Rosolini (SR)</a>
         <p>Lun 16:30–20:30 &nbsp;|&nbsp; Mar–Sab 9:30–13:00 / 16:30–20:30</p>
+        <p class="xmas-hours" hidden><strong>Natale:</strong> aperto anche la domenica 10:00–13:00 / 16:30–20:30</p>
         <span class="store-tag">Aperto</span>
       </div>
 
@@ -391,6 +397,18 @@
     var italyNow = new Date(new Date().toLocaleString('en-US', { timeZone: 'Europe/Rome' }));
     var day = italyNow.getDay();
     var min = italyNow.getHours() * 60 + italyNow.getMinutes();
+
+    // Christmas period: these stores also open on Sunday. Ends by itself after XMAS.to.
+    var XMAS = {
+      from: '2026-12-13', to: '2027-01-06',
+      sunday: [[600,780],[990,1230]],
+      stores: ['caltanissetta','ragusa','rosolini','modica-umberto','modica-polo','pozzallo']
+    };
+    var today = italyNow.getFullYear() + '-' + ('0' + (italyNow.getMonth() + 1)).slice(-2) + '-' + ('0' + italyNow.getDate()).slice(-2);
+    if (today >= XMAS.from && today <= XMAS.to) {
+      XMAS.stores.forEach(function (k) { if (H[k]) H[k][0] = XMAS.sunday; });
+      document.querySelectorAll('.xmas-hours').forEach(function (p) { p.hidden = false; });
+    }
 
     document.querySelectorAll('.store-card[data-store]').forEach(function (card) {
       var key = card.dataset.store;
