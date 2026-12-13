@@ -1387,3 +1387,15 @@ input[type="email"][list]::-webkit-list-button { display: none !important; }
 .pg-dots span { width: 0.4rem; height: 0.4rem; border-radius: 50%; background: rgba(255,255,255,0.5); }
 .pg-dots span.on { background: #fff; }
 @media (hover: none) { .pg-arrow { display: none; } }
+
+/* Bar shown on the store locator to visitors coming from the H2 Teatro page */
+.teatro-back {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 300;
+  display: flex; align-items: center; justify-content: center;
+  min-height: 64px; padding: 0.9rem 1rem calc(0.9rem + env(safe-area-inset-bottom));
+  background: #111; color: #fff; font-size: 1.15rem; font-weight: 600; text-decoration: none;
+  box-shadow: 0 -4px 18px rgba(0,0,0,0.25);
+}
+.teatro-back[hidden] { display: none; }
+.teatro-back:hover { background: #000; }
+body.has-teatro-back { padding-bottom: 72px; }

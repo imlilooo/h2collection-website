@@ -86,6 +86,8 @@
     .tt-terms h3 { font-size: 1.3rem; color: #fff; }
     .tt-terms li { font-size: 1rem; color: rgba(255,255,255,0.75); }
     .tt-terms strong { color: #fff; }
+    .tt-store-link { display: flex; align-items: center; justify-content: center; gap: 0.5rem; width: 100%; box-sizing: border-box; min-height: 58px; margin-top: 1.25rem; padding: 0.9rem 1rem; border: 2px solid rgba(255,255,255,0.55); border-radius: 6px; color: #fff; font-size: 1.1rem; text-decoration: none; text-align: center; }
+    .tt-store-link:hover { background: rgba(255,255,255,0.08); }
   </style>
 </head>
 <body>
@@ -137,6 +139,7 @@
           <div id="tt-error" class="tt-msg" role="alert"></div>
           <button type="submit" class="tt-btn" id="tt-submit">Ricevi il mio codice</button>
           <p class="tt-note">Un codice a persona. Non ti iscriviamo alla newsletter.</p>
+          <a class="tt-store-link" href="store-locator.html?da=teatro">📍 Trova il negozio più vicino</a>
         </form>
       </div>
 
@@ -147,6 +150,7 @@
         <p id="tt-done-text">Ti abbiamo appena inviato il tuo codice sconto personale.</p>
         <p class="tt-rule">Ricordati di portare in negozio anche <strong>il coupon cartaceo</strong>.</p>
         <p id="tt-done-spam" style="font-size:0.95rem;color:rgba(255,255,255,0.85)"><strong>Non trovi l'email?</strong> Controlla anche le cartelle <strong>Spam / Posta indesiderata</strong> e <strong>Promozioni</strong>: a volte arriva lì.</p>
+        <a class="tt-store-link" href="store-locator.html?da=teatro">📍 Trova il negozio più vicino</a>
       </div>
       <div class="tt-terms">
         <h3>Termini e condizioni</h3>
@@ -225,6 +229,12 @@
       });
       document.getElementById('tt-suggest-no').addEventListener('click', function () {
         accepted[input.value.trim().toLowerCase()] = true; hideSuggest(); clearError();
+      });
+
+      // Store locator link: the store page shows a "Torna al tuo codice" bar and, when possible,
+      // goes back in history so whatever she typed here is still there.
+      Array.prototype.forEach.call(document.querySelectorAll('.tt-store-link'), function (a) {
+        a.addEventListener('click', function () { try { sessionStorage.setItem('h2_da_teatro', '1'); } catch (_) {} });
       });
 
       // Email or SMS (Italian mobiles only).
