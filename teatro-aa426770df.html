@@ -106,15 +106,15 @@
         <form id="tt-form" novalidate style="text-align:left">
           <p class="tt-question" id="tt-question">Dove vuoi ricevere il codice?</p>
           <div class="tt-channel" role="group" aria-labelledby="tt-question">
-            <button type="button" id="tt-by-email" aria-pressed="true">✉️ Per email</button>
-            <button type="button" id="tt-by-sms" aria-pressed="false">📱 Per SMS</button>
+            <button type="button" id="tt-by-sms" aria-pressed="true">📱 Per SMS</button>
+            <button type="button" id="tt-by-email" aria-pressed="false">✉️ Per email</button>
           </div>
-          <div class="tt-field tt-hide" id="tt-phone-field">
+          <div class="tt-field" id="tt-phone-field">
             <label for="tt-phone">Il tuo numero di cellulare</label>
             <div class="tt-phone"><span>+39</span><input type="tel" id="tt-phone" name="phone" placeholder="333 123 4567" autocomplete="tel-national" inputmode="tel" /></div>
             <p class="tt-hint">Ti arriverà un SMS con il codice.</p>
           </div>
-          <div class="tt-field" id="tt-email-field">
+          <div class="tt-field tt-hide" id="tt-email-field">
             <label for="tt-email">Il tuo indirizzo email</label>
             <input type="email" id="tt-email" name="email" placeholder="La tua email" autocomplete="email" inputmode="email" required />
           </div>
@@ -238,7 +238,7 @@
       });
 
       // Email or SMS (Italian mobiles only).
-      var channel = 'email';
+      var channel = 'sms';  // SMS is the default choice
       var byEmail = document.getElementById('tt-by-email');
       var bySms = document.getElementById('tt-by-sms');
       function setChannel(c) {
