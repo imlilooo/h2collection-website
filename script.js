@@ -21,6 +21,7 @@ mobileMenu.querySelectorAll('a').forEach(link => {
   const DELAY_MS = 3000;
   const page = location.pathname.split('/').pop();
   if (['newsletter.html', 'grazie.html'].includes(page)) return;
+  if (new URLSearchParams(location.search).get('da') === 'teatro') return;
 
   let store;
   try { store = window.localStorage; } catch (_) { store = null; }

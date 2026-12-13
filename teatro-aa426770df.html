@@ -29,6 +29,12 @@
     .tt-btn { display: block; width: 100%; background: #fff; color: #000; border: none; padding: 1.1rem 2rem; font-family: inherit; font-size: 0.9rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; transition: background 0.2s; }
     .tt-btn:hover { background: rgba(255,255,255,0.85); }
     .tt-btn:disabled { opacity: .5; cursor: wait; }
+    .tt-channel { display: flex; margin-bottom: 1rem; border: 1px solid rgba(255,255,255,0.2); border-radius: 2px; }
+    .tt-channel button { flex: 1; font-family: inherit; font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.75rem 0.5rem; background: transparent; color: rgba(255,255,255,0.6); border: none; cursor: pointer; }
+    .tt-channel button[aria-pressed="true"] { background: #fff; color: #1a1a1a; font-weight: 600; }
+    .tt-phone { display: flex; }
+    .tt-phone span { display: flex; align-items: center; padding: 0 0.8rem; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.15); border-right: none; color: rgba(255,255,255,0.75); font-size: 1rem; }
+    .tt-hide { display: none !important; }
     .tt-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
     .tt-suggest { display: none; margin: -0.4rem 0 1rem; padding: 0.8rem 0.9rem; border: 1px solid rgba(243,217,194,0.45); background: rgba(243,217,194,0.08); border-radius: 2px; font-size: 0.9rem; line-height: 1.5; color: #fff; }
     .tt-suggest.show { display: block; }
@@ -52,6 +58,36 @@
     .tt-terms a { text-decoration: underline; }
     .tt-terms li { font-size: 0.8rem; color: rgba(255,255,255,0.55); line-height: 1.65; margin-bottom: 0.45rem; }
     .tt-terms strong { color: rgba(255,255,255,0.8); font-weight: 500; }
+    /* Easier to read and tap: bigger text, stronger contrast, larger targets. */
+    #tt-start > p, .tt-done p { font-size: 1.1rem !important; line-height: 1.65; color: rgba(255,255,255,0.85) !important; }
+    #tt-start > p strong { color: #fff !important; }
+    .tt-msg { font-size: 1.05rem; padding: 1rem 1.1rem; }
+    .tt-msg.error { color: #ffd6d6; border-width: 2px; }
+    .tt-question { font-size: 1.15rem; color: #fff; margin: 0 0 0.75rem; font-weight: 500; }
+    .tt-channel { gap: 0.6rem; border: none; margin-bottom: 1.4rem; }
+    .tt-channel button { font-size: 1.1rem; letter-spacing: 0; text-transform: none; padding: 1rem 0.5rem; min-height: 60px; color: #fff; border: 2px solid rgba(255,255,255,0.45); border-radius: 6px; }
+    .tt-channel button[aria-pressed="true"] { border-color: #fff; }
+    .tt-field label { font-size: 1.05rem; color: rgba(255,255,255,0.9); letter-spacing: 0; text-transform: none; }
+    .tt-field input { font-size: 1.2rem; padding: 1rem 1.1rem; min-height: 58px; border: 2px solid rgba(255,255,255,0.4); border-radius: 6px; background: rgba(255,255,255,0.1); }
+    .tt-field input::placeholder { color: rgba(255,255,255,0.45); }
+    .tt-field input:focus { border-color: #fff; box-shadow: 0 0 0 3px rgba(255,255,255,0.25); }
+    .tt-phone span { font-size: 1.2rem; border: 2px solid rgba(255,255,255,0.4); border-right: none; border-radius: 6px 0 0 6px; color: #fff; }
+    .tt-phone input { border-radius: 0 6px 6px 0 !important; }
+    .tt-hint { font-size: 0.95rem; color: rgba(255,255,255,0.65); margin: 0.1rem 0 0; }
+    .tt-optin { gap: 0.8rem; padding: 0.9rem; border: 1px solid rgba(255,255,255,0.2); border-radius: 6px; }
+    .tt-optin input { width: 26px; height: 26px; margin-top: 0; }
+    .tt-optin span { font-size: 1rem; color: rgba(255,255,255,0.85); }
+    .tt-optin a { color: #fff; }
+    .tt-btn { font-size: 1.15rem; letter-spacing: 0.02em; text-transform: none; min-height: 62px; border-radius: 6px; }
+    .tt-note { font-size: 0.95rem; color: rgba(255,255,255,0.6); }
+    .tt-suggest { font-size: 1.05rem; border-width: 2px; border-radius: 6px; }
+    .tt-suggest-btns button { font-size: 1.05rem; padding: 0.8rem 1.1rem; min-height: 50px; border-radius: 6px; }
+    .tt-rule { font-size: 1rem !important; color: #fff !important; border-width: 2px; border-radius: 6px; }
+    .tt-terms h3 { font-size: 1.3rem; color: #fff; }
+    .tt-terms li { font-size: 1rem; color: rgba(255,255,255,0.75); }
+    .tt-terms strong { color: #fff; }
+    .tt-store-link { display: flex; align-items: center; justify-content: center; gap: 0.5rem; width: 100%; box-sizing: border-box; min-height: 58px; margin-top: 1.25rem; padding: 0.9rem 1rem; border: 2px solid rgba(255,255,255,0.55); border-radius: 6px; color: #fff; font-size: 1.1rem; text-decoration: none; text-align: center; }
+    .tt-store-link:hover { background: rgba(255,255,255,0.08); }
   </style>
 </head>
 <body>
@@ -64,14 +100,22 @@
         <span class="eyebrow light">H2 Teatro</span>
         <h1>Un regalo<br /><em>per te</em></h1>
         <span class="tt-accent"></span>
-        <p>Grazie per aver passato la serata con noi. Lascia la tua email e ricevi il tuo <strong style="color:rgba(255,255,255,0.75)">codice personale: 10€ in regalo</strong>.</p>
+        <p>Grazie per aver passato la serata con noi. Ricevi subito il tuo <strong>codice personale: 10€ in regalo</strong>. Ti serve solo un minuto.</p>
         <p class="tt-rule">In negozio mostra il codice insieme al <strong>coupon cartaceo</strong>: senza coupon il codice non è valido.</p>
 
-        <div id="tt-error" class="tt-msg" role="alert"></div>
-
         <form id="tt-form" novalidate style="text-align:left">
-          <div class="tt-field">
-            <label for="tt-email">Indirizzo e-mail</label>
+          <p class="tt-question" id="tt-question">Dove vuoi ricevere il codice?</p>
+          <div class="tt-channel" role="group" aria-labelledby="tt-question">
+            <button type="button" id="tt-by-sms" aria-pressed="true">📱 Per SMS</button>
+            <button type="button" id="tt-by-email" aria-pressed="false">✉️ Per email</button>
+          </div>
+          <div class="tt-field" id="tt-phone-field">
+            <label for="tt-phone">Il tuo numero di cellulare</label>
+            <div class="tt-phone"><span>+39</span><input type="tel" id="tt-phone" name="phone" placeholder="333 123 4567" autocomplete="tel-national" inputmode="tel" /></div>
+            <p class="tt-hint">Ti arriverà un SMS con il codice.</p>
+          </div>
+          <div class="tt-field tt-hide" id="tt-email-field">
+            <label for="tt-email">Il tuo indirizzo email</label>
             <input type="email" id="tt-email" name="email" placeholder="La tua email" autocomplete="email" inputmode="email" required />
           </div>
           <div id="tt-suggest" class="tt-suggest" aria-live="polite">
@@ -89,28 +133,31 @@
 
           <label class="tt-optin">
             <input type="checkbox" id="tt-privacy" name="privacy" required />
-            <span>Ho letto la <a href="https://www.iubenda.com/privacy-policy/18339689" target="_blank" rel="noopener">Privacy Policy</a> e accetto che la mia email venga usata per inviarmi il codice sconto.</span>
+            <span>Ho letto la <a href="https://www.iubenda.com/privacy-policy/18339689" target="_blank" rel="noopener">Privacy Policy</a> e accetto che la mia email o il mio numero vengano usati solo per inviarmi il codice sconto.</span>
           </label>
 
-          <button type="submit" class="tt-btn" id="tt-submit">Ricevi il codice &rarr;</button>
-          <p class="tt-note">Un codice per indirizzo email. Non ti iscriviamo alla newsletter.</p>
+          <div id="tt-error" class="tt-msg" role="alert"></div>
+          <button type="submit" class="tt-btn" id="tt-submit">Ricevi il mio codice</button>
+          <p class="tt-note">Un codice a persona. Non ti iscriviamo alla newsletter.</p>
+          <a class="tt-store-link" href="store-locator.html?da=teatro">📍 Trova il negozio più vicino</a>
         </form>
       </div>
 
       <div id="tt-done" class="tt-done" aria-live="polite">
         <span class="eyebrow light">Fatto</span>
-        <h2>Controlla<br /><em>la tua email</em></h2>
+        <h2>Controlla<br /><em id="tt-done-where">la tua email</em></h2>
         <span class="tt-accent"></span>
         <p id="tt-done-text">Ti abbiamo appena inviato il tuo codice sconto personale.</p>
         <p class="tt-rule">Ricordati di portare in negozio anche <strong>il coupon cartaceo</strong>.</p>
-        <p style="font-size:0.95rem;color:rgba(255,255,255,0.85)"><strong>Non trovi l'email?</strong> Controlla anche le cartelle <strong>Spam / Posta indesiderata</strong> e <strong>Promozioni</strong>: a volte arriva lì.</p>
+        <p id="tt-done-spam" style="font-size:0.95rem;color:rgba(255,255,255,0.85)"><strong>Non trovi l'email?</strong> Controlla anche le cartelle <strong>Spam / Posta indesiderata</strong> e <strong>Promozioni</strong>: a volte arriva lì.</p>
+        <a class="tt-store-link" href="store-locator.html?da=teatro">📍 Trova il negozio più vicino</a>
       </div>
       <div class="tt-terms">
         <h3>Termini e condizioni</h3>
         <ul>
           <li><strong>10€ in regalo</strong> su una spesa minima di 50€, nei punti vendita H2 Collection. Nessuna scadenza.</li>
-          <li>Un codice per email e un coupon per scontrino, ritirato alla cassa.</li>
-          <li>La tua email serve solo per inviarti il codice. <a href="https://www.iubenda.com/privacy-policy/18339689" target="_blank" rel="noopener" style="color:rgba(255,255,255,0.65)">Privacy Policy</a></li>
+          <li>Un codice per email o numero di cellulare e un coupon per scontrino, ritirato alla cassa.</li>
+          <li>La tua email o il tuo numero servono solo per inviarti il codice. <a href="https://www.iubenda.com/privacy-policy/18339689" target="_blank" rel="noopener" style="color:rgba(255,255,255,0.65)">Privacy Policy</a></li>
         </ul>
       </div>
     </div>
@@ -123,7 +170,10 @@
       var btn = document.getElementById('tt-submit');
       var err = document.getElementById('tt-error');
 
-      function showError(text) { err.textContent = text; err.className = 'tt-msg error'; }
+      function showError(text) {
+        err.textContent = text; err.className = 'tt-msg error';
+        if (err.scrollIntoView) err.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
       function clearError() { err.textContent = ''; err.className = 'tt-msg'; }
 
       // Suggest a fix for common typos in the email domain (gmial.com, gmail.it, hotmial.com...).
@@ -181,12 +231,47 @@
         accepted[input.value.trim().toLowerCase()] = true; hideSuggest(); clearError();
       });
 
+      // Store locator link: the store page shows a "Torna al tuo codice" bar and, when possible,
+      // goes back in history so whatever she typed here is still there.
+      Array.prototype.forEach.call(document.querySelectorAll('.tt-store-link'), function (a) {
+        a.addEventListener('click', function () { try { sessionStorage.setItem('h2_da_teatro', '1'); } catch (_) {} });
+      });
+
+      // Email or SMS (Italian mobiles only).
+      var channel = 'sms';  // SMS is the default choice
+      var byEmail = document.getElementById('tt-by-email');
+      var bySms = document.getElementById('tt-by-sms');
+      function setChannel(c) {
+        channel = c;
+        byEmail.setAttribute('aria-pressed', c === 'email' ? 'true' : 'false');
+        bySms.setAttribute('aria-pressed', c === 'sms' ? 'true' : 'false');
+        document.getElementById('tt-email-field').className = 'tt-field' + (c === 'email' ? '' : ' tt-hide');
+        document.getElementById('tt-phone-field').className = 'tt-field' + (c === 'sms' ? '' : ' tt-hide');
+        hideSuggest(); clearError();
+        document.getElementById(c === 'sms' ? 'tt-phone' : 'tt-email').focus();
+      }
+      byEmail.addEventListener('click', function () { setChannel('email'); });
+      bySms.addEventListener('click', function () { setChannel('sms'); });
+      function italianMobile(raw) {
+        var d = raw.replace(/[\s\-./()]/g, '').replace(/^(\+39|0039)/, '');
+        return /^3\d{8,9}$/.test(d) ? d : null;
+      }
+
       form.addEventListener('submit', function (e) {
         e.preventDefault();
         clearError();
-        var email = form.email.value.trim();
-        if (!/^[^@\s]+@[^@\s]+\.[A-Za-z]{2,}$/.test(email)) { showError('Inserisci un indirizzo email valido.'); return; }
-        if (checkTypo()) { showError("Controlla l'indirizzo email prima di continuare."); return; }
+        var payload = { privacy: true, website: form.website.value };
+        if (channel === 'sms') {
+          var phone = italianMobile(form.phone.value);
+          if (!phone) { showError('Inserisci un numero di cellulare italiano valido (es. 333 123 4567).'); return; }
+          payload.channel = 'sms';
+          payload.phone = '+39' + phone;
+        } else {
+          var email = form.email.value.trim();
+          if (!/^[^@\s]+@[^@\s]+\.[A-Za-z]{2,}$/.test(email)) { showError('Inserisci un indirizzo email valido.'); return; }
+          if (checkTypo()) { showError("Controlla l'indirizzo email prima di continuare."); return; }
+          payload.email = email;
+        }
         if (!form.privacy.checked) { showError("Per ricevere il codice devi accettare la Privacy Policy."); return; }
 
         btn.disabled = true;
@@ -194,13 +279,21 @@
         fetch(API, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ email: email, privacy: true, website: form.website.value })
+          body: JSON.stringify(payload)
         })
           .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { return { ok: r.ok, d: d }; }); })
           .then(function (res) {
             if (res.ok && res.d.status === 'ok') {
-              if (res.d.resent) {
-                document.getElementById('tt-done-text').textContent = 'Avevi già richiesto il codice: te lo abbiamo inviato di nuovo.';
+              var doneText = document.getElementById('tt-done-text');
+              if (channel === 'sms') {
+                document.getElementById('tt-done-where').textContent = 'i tuoi SMS';
+                document.getElementById('tt-done-spam').style.display = 'none';
+                doneText.textContent = res.d.throttled
+                  ? 'Ti abbiamo già inviato il codice per SMS pochi minuti fa: controlla i messaggi.'
+                  : (res.d.resent ? 'Avevi già richiesto il codice: te lo abbiamo inviato di nuovo per SMS.'
+                                  : 'Ti abbiamo appena inviato il tuo codice sconto personale per SMS.');
+              } else if (res.d.resent) {
+                doneText.textContent = 'Avevi già richiesto il codice: te lo abbiamo inviato di nuovo.';
               }
               document.getElementById('tt-start').style.display = 'none';
               document.getElementById('tt-done').className = 'tt-done show';
@@ -210,7 +303,7 @@
             }
           })
           .catch(function () { showError('Connessione assente o instabile. Riprova tra un attimo.'); })
-          .then(function () { btn.disabled = false; btn.innerHTML = 'Ricevi il codice &rarr;'; });
+          .then(function () { btn.disabled = false; btn.textContent = 'Ricevi il mio codice'; });
       });
     })();
   </script>

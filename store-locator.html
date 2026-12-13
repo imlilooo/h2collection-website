@@ -280,6 +280,22 @@
     </div>
   </footer>
 
+  <!-- Visitors from the H2 Teatro page (?da=teatro): a fixed bar to go back to their code. -->
+  <a id="teatro-back" class="teatro-back" href="teatro-aa426770df.html" hidden>&larr; Torna al tuo codice regalo</a>
+  <script>
+    (function () {
+      if (new URLSearchParams(location.search).get('da') !== 'teatro') return;
+      var bar = document.getElementById('teatro-back');
+      bar.hidden = false;
+      document.body.classList.add('has-teatro-back');
+      bar.addEventListener('click', function (e) {
+        // Came here by tapping the link: going back keeps what she typed on the theatre page.
+        var fromLink = false;
+        try { fromLink = sessionStorage.getItem('h2_da_teatro') === '1'; } catch (_) {}
+        if (fromLink && history.length > 1) { e.preventDefault(); history.back(); }
+      });
+    })();
+  </script>
   <script src="newsletter-otp.js"></script>
   <script src="script.js"></script>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
