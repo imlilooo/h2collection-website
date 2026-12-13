@@ -88,6 +88,9 @@
     .tt-terms strong { color: #fff; }
     .tt-store-link { display: flex; align-items: center; justify-content: center; gap: 0.5rem; width: 100%; box-sizing: border-box; min-height: 58px; margin-top: 1.25rem; padding: 0.9rem 1rem; border: 2px solid rgba(255,255,255,0.55); border-radius: 6px; color: #fff; font-size: 1.1rem; text-decoration: none; text-align: center; }
     .tt-store-link:hover { background: rgba(255,255,255,0.08); }
+    .tt-check { border: 2px solid rgba(255,255,255,0.7); border-radius: 6px; padding: 1rem 1.1rem; margin: 1.25rem 0; text-align: left; color: #fff !important; font-size: 1.15rem !important; }
+    .tt-check strong { display: block; font-size: 1.25rem; margin-bottom: 0.3rem; }
+    .tt-sentto { word-break: break-all; color: #fff; font-weight: 600; }
   </style>
 </head>
 <body>
@@ -148,6 +151,8 @@
         <h2>Controlla<br /><em id="tt-done-where">la tua email</em></h2>
         <span class="tt-accent"></span>
         <p id="tt-done-text">Ti abbiamo appena inviato il tuo codice sconto personale.</p>
+        <p class="tt-check" id="tt-done-check"><strong id="tt-check-title">👉 Apri la tua email</strong><span id="tt-check-body">Troverai un messaggio da H2 Collection con il tuo codice.</span></p>
+        <p>Inviato a: <span class="tt-sentto" id="tt-sentto"></span></p>
         <p class="tt-rule">Ricordati di portare in negozio anche <strong>il coupon cartaceo</strong>.</p>
         <p id="tt-done-spam" style="font-size:0.95rem;color:rgba(255,255,255,0.85)"><strong>Non trovi l'email?</strong> Controlla anche le cartelle <strong>Spam / Posta indesiderata</strong> e <strong>Promozioni</strong>: a volte arriva lì.</p>
         <a class="tt-store-link" href="store-locator.html?da=teatro">📍 Trova il negozio più vicino</a>
@@ -285,7 +290,11 @@
           .then(function (res) {
             if (res.ok && res.d.status === 'ok') {
               var doneText = document.getElementById('tt-done-text');
+              document.getElementById('tt-sentto').textContent = channel === 'sms'
+                ? '+39 ' + payload.phone.slice(3).replace(/^(\d{3})(\d{3})(\d+)$/, '$1 $2 $3') : payload.email;
               if (channel === 'sms') {
+                document.getElementById('tt-check-title').textContent = '👉 Apri i messaggi del telefono';
+                document.getElementById('tt-check-body').textContent = 'Troverai un SMS da H2 Collection con il tuo codice. Può volerci qualche minuto.';
                 document.getElementById('tt-done-where').textContent = 'i tuoi SMS';
                 document.getElementById('tt-done-spam').style.display = 'none';
                 doneText.textContent = res.d.throttled
