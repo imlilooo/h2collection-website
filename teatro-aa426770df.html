@@ -151,10 +151,9 @@
         <h2>Controlla<br /><em id="tt-done-where">la tua email</em></h2>
         <span class="tt-accent"></span>
         <p id="tt-done-text">Ti abbiamo appena inviato il tuo codice sconto personale.</p>
-        <p class="tt-check" id="tt-done-check"><strong id="tt-check-title">👉 Apri la tua email</strong><span id="tt-check-body">Troverai un messaggio da H2 Collection con il tuo codice.</span></p>
+        <p class="tt-check" id="tt-done-check"><strong id="tt-check-title">👉 Apri la tua email</strong><span id="tt-check-body">Troverai un messaggio da H2 Collection con il tuo codice. Non trovi l'email? Controlla anche le cartelle <b>Spam / Posta indesiderata</b> e <b>Promozioni</b>: a volte arriva lì.</span></p>
         <p>Inviato a: <span class="tt-sentto" id="tt-sentto"></span></p>
         <p class="tt-rule">Ricordati di portare in negozio anche <strong>il coupon cartaceo</strong>.</p>
-        <p id="tt-done-spam" style="font-size:0.95rem;color:rgba(255,255,255,0.85)"><strong>Non trovi l'email?</strong> Controlla anche le cartelle <strong>Spam / Posta indesiderata</strong> e <strong>Promozioni</strong>: a volte arriva lì.</p>
         <a class="tt-store-link" href="store-locator.html?da=teatro">📍 Trova il negozio più vicino</a>
       </div>
       <div class="tt-terms">
@@ -296,7 +295,6 @@
                 document.getElementById('tt-check-title').textContent = '👉 Apri i messaggi del telefono';
                 document.getElementById('tt-check-body').textContent = 'Troverai un SMS da H2 Collection con il tuo codice. Può volerci qualche minuto.';
                 document.getElementById('tt-done-where').textContent = 'i tuoi SMS';
-                document.getElementById('tt-done-spam').style.display = 'none';
                 doneText.textContent = res.d.throttled
                   ? 'Ti abbiamo già inviato il codice per SMS pochi minuti fa: controlla i messaggi.'
                   : (res.d.resent ? 'Avevi già richiesto il codice: te lo abbiamo inviato di nuovo per SMS.'
