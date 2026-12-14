@@ -2,13 +2,6 @@
   publish = "."
   functions = "netlify/functions"
 
-[[headers]]
-  for = "/.netlify/functions/*"
-  [headers.values]
-    Access-Control-Allow-Origin = "*"
-    Access-Control-Allow-Headers = "Content-Type"
-    Access-Control-Allow-Methods = "POST, OPTIONS"
-
 # Vecchie pagine di categoria -> filtri della pagina La Collezione
 [[redirects]]
   from = "/capispalla.html"
