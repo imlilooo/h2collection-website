@@ -272,3 +272,33 @@ test('A missing Shopify key blocks the Shopify send and leaves H2 verification w
     assert.equal(new URLSearchParams(state.turnstile[0]).get('secret'),'h2-private');
   }
 });
+
+test('Shopify: region is bound before SMS, no store online, correct Brevo routing',async()=>{
+  for (const local of [false,true]) {
+    const {call,state}=await setup();
+    const store={regione:'sicilia',citta:'Belpasso'}, web={regione:'resto_italia',citta:''};
+    for (const invalid of [{regione:''},{regione:'sicilia',citta:'Online'},{regione:'resto_italia'},{citta:'Online'}])
+      assert.equal((await call('challenge',invalid)).status,400);
+    const input=local?store:web;
+    const {challengeId}=await call('challenge',input);
+    assert.ok(challengeId);
+    assert.equal((await call('subscribe',{...(local?web:store),challengeId,otp:state.code})).status,400);
+    assert.equal(state.brevo.length,0);
+    assert.equal((await call('subscribe',{...input,challengeId,otp:state.code})).success,true);
+    assert.equal(state.brevo[0].attributes.VERIFIED_PHONE,data.phone);
+    assert.equal(state.brevo[0].attributes.CITTA,local?'Belpasso':'Online');
+  }
+});
+test('optional Netlify hint is coarse, private and opt-in by selection', async()=>{
+  const {default:region,hint}=await import('../netlify/functions/region.mjs');
+  for(const [code,value] of [['82','sicilia'],['IT-CT','sicilia'],['25','resto_italia'],['88','resto_italia'],['?',null]]) {
+    const geo={country:{code:'IT'},subdivision:{code},city:'sample'};
+    const origin='https://uv0yrb-7c.myshopify.com';
+    const result=await region(new Request('https://example.org/',{headers:{origin}}),{geo});
+    assert.deepEqual(await result.json(),{suggestion:value});
+    assert.equal(result.headers.get('cache-control'),'no-store');
+    assert.equal(result.headers.get('access-control-allow-origin'),origin);
+  }
+  assert.equal(hint({country:{code:'US'},subdivision:{code:'CT'}}),null);
+  assert.equal(hint(),null);
+});
