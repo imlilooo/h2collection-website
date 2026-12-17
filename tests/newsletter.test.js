@@ -239,3 +239,36 @@ test('handlers always return a Promise (Netlify rejects synchronous responses)',
   for (const method of ['GET','POST','PUT']) for (const handler of Object.values(handlers))
     assert.ok(handler({httpMethod:method,headers:{}}) instanceof Promise);
 });
+
+const shopHost='uv0yrb-7c.myshopify.com';
+const shopHeaders={origin:'https://'+shopHost,'x-nf-client-connection-ip':'127.0.0.1'};
+const widgetPairs={TURNSTILE_SITE_KEY:'h2-public',TURNSTILE_SECRET_KEY:'h2-private',
+  SHOPIFY_TURNSTILE_SITE_KEY:'shop-public',SHOPIFY_TURNSTILE_SECRET_KEY:'shop-private'};
+test('Shopify uses a separate widget, checks the verified hostname and completes signup', async()=>{
+  const {call,state}=await setup(widgetPairs);
+  for (const headers of [shopHeaders,{Origin:shopHeaders.origin}])
+    assert.deepEqual(await call('challenge',{}, {httpMethod:'GET',headers}),{status:200,turnstileSiteKey:'shop-public'});
+  for (const origin of [undefined,'https://h2collection.it','https://www.h2collection.it',shopHeaders.origin+'.example.org'])
+    assert.deepEqual(await call('challenge',{}, {httpMethod:'GET',headers:{origin}}),{status:200,turnstileSiteKey:'h2-public'});
+  const request=()=>call('challenge',{turnstileToken:'token'},{headers:shopHeaders});
+  state.turnstileResult={success:true,hostname:'h2collection.it'};
+  assert.equal((await request()).status,403);
+  assert.equal(state.lookups.length,0);
+  assert.equal(state.send.length,0);
+  state.turnstileResult={success:true,hostname:shopHost};
+  const r=await request();
+  assert.equal(new URLSearchParams(state.turnstile.at(-1)).get('secret'),'shop-private');
+  assert.equal(r.sent,true);
+  assert.equal((await call('subscribe',{challengeId:r.challengeId,otp:state.code},{headers:shopHeaders})).success,true);
+  assert.equal(state.brevo.length,1);
+});
+test('A missing Shopify key blocks the Shopify send and leaves H2 verification working',async()=>{
+  for (const key of ['SHOPIFY_TURNSTILE_SITE_KEY','SHOPIFY_TURNSTILE_SECRET_KEY']) {
+    const {call,state}=await setup({...widgetPairs,[key]:undefined});
+    assert.equal((await call('challenge',{}, {httpMethod:'GET',headers:shopHeaders})).status,503);
+    assert.equal((await call('challenge',{turnstileToken:'token'},{headers:shopHeaders})).status,403);
+    assert.equal(state.send.length,0);
+    assert.equal((await call('challenge',{turnstileToken:'current'})).sent,true);
+    assert.equal(new URLSearchParams(state.turnstile[0]).get('secret'),'h2-private');
+  }
+});
